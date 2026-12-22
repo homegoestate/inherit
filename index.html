@@ -120,6 +120,75 @@
             .page-break-before { page-break-before: always; }
         }
     </style>
+    <style>
+        .estate-layout{display:grid;align-items:start;gap:24px;grid-template-columns:minmax(330px,2fr) minmax(0,3fr)}
+        #calc-form{min-width:0;padding:24px;background:#1b2a41;color:white;font-size:15px;line-height:1.6}
+        #calc-form label{display:block;margin:14px 0 5px;font-weight:600;font-size:14px}
+        .calc-help{margin-top:6px;color:#dae4ef;font-size:14px}
+        #calc-year-info,#calc-children-val{color:#f6d492}
+        #calc-form :is(select,input[type="text"]){background:white;color:#1b2a41;width:100%;min-width:0;border-radius:8px;padding:9px 10px;border:1px solid #d4dce5;min-height:46px;font-size:16px}
+        #calc-form :is(input,select,button):focus-visible{outline:3px solid #f6d492;outline-offset:2px}
+        .calc-family{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+        .calc-error:not(:empty){padding:6px 0 0;color:#ffd2c4;font-weight:700;font-size:14px}
+        .calc-row,.calc-actions{display:flex;gap:12px;align-items:center}
+        #calc-children-range{flex:1;min-width:0;height:40px;accent-color:#e3bd7c;cursor:pointer}
+        .calc-actions{margin-top:18px}
+        .calc-actions button{border:1px solid #bac8d9;min-height:46px;padding:8px 16px;border-radius:8px;font-weight:600}
+        #calc-submit{background:#e4be82;color:#132537;flex:1;border-color:transparent}
+        #calc-submit:hover{background:#f4d297}
+        #calc-result{margin-top:20px;padding-top:16px;border-top:1px solid #71869e;scroll-margin:110px 0 12px;overflow-wrap:anywhere}
+        #calc-amount{color:#f6d492;font-weight:700;font-size:26px;font-variant-numeric:tabular-nums}
+        #calc-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:12px 0;font-size:14px}
+        #calc-detail dd{text-align:right;font-variant-numeric:tabular-nums}
+        #calc-detail :is(dt,dd):nth-last-child(5),#calc-detail dt:nth-last-child(6){font-weight:bold;color:#f6d492}
+        .estate-info{padding:22px;font-size:15px;line-height:1.75}
+        .estate-info p,.estate-info .estate-links{margin-top:10px}
+        #calc-bands{margin-top:12px;padding:12px 14px;background:#f1f5f9;border-radius:8px;font-size:14px}
+        #calc-bands h4{font-weight:700;margin-bottom:4px}
+        .estate-links{display:flex;align-items:center;gap:2px 16px;flex-wrap:wrap}
+        .estate-links a{display:inline-flex;align-items:center;min-height:40px;color:#145887;text-underline-offset:4px;text-decoration:underline;font-size:14px}
+        #process-content{scroll-margin-top:110px}
+        @media screen and (max-width:1023px){
+            body>nav>.container{height:auto;flex-direction:column;gap:6px;padding:6px 10px;max-width:none}
+            body>nav>.container>div:first-child>div:first-child,body>nav h1+p{display:none}
+            body>nav h1{font-size:17px}
+            body>nav>.container>div:last-child{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+            body>nav .nav-item{padding:8px 1px;font-size:14px;min-height:44px;margin:0!important;white-space:nowrap}
+            body>nav i,#view-analysis button.analysis-tab i{display:none}
+            #view-guide .sticky{position:static;padding:16px}
+            #timeline-nav>div+div{margin-top:10px}
+            #timeline-nav [id^=card-]{padding:8px 10px 8px 14px}
+            #timeline-nav p{white-space:normal;overflow:visible}
+            #process-content{min-height:0;padding:20px}
+            #view-analysis .analysis-tab{flex:1;padding:10px 2px;min-height:46px;font-size:14px}
+        }
+        @media screen and (max-width:900px){
+            .estate-layout{grid-template-columns:minmax(0,1fr)}
+        }
+        @media screen and (max-width:640px){
+            body>main.container{padding:18px 12px}
+            main .view-section header{margin-bottom:16px}
+            main .view-section h2{font-size:22px;line-height:1.4}
+            main .view-section header p{font-size:14px}
+            #calc-form,.estate-info,#view-analysis .glass-card,#sop-container .glass-card,#checklist-container>div{padding:16px}
+            #view-sop,#view-analysis{overflow-wrap:anywhere}
+            #sop-container,#sop-container>*{min-width:0}
+            #checklist-container>div:first-child>div:first-child{flex-direction:column;gap:12px}
+            #checklist-container .no-print button{min-height:44px;padding:8px 10px}
+            #checklist-container :is(table,tbody){display:block}
+            #checklist-container thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+            #checklist-container tbody tr:not(.dynamic-hint){display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;padding:8px 0}
+            #checklist-container td{padding:4px}
+            #checklist-container td:nth-child(4){grid-column:2/-1}
+            #checklist-container input[type=checkbox]{width:22px;height:22px}
+            #checklist-container .dynamic-hint:not(.hidden){display:block;padding:10px}
+            #view-analysis .analysis-tab{font-size:13px}
+        }
+        @media screen and (max-width:380px){
+            body>nav .nav-item{font-size:13px}
+            #calc-form .calc-family{grid-template-columns:1fr}
+        }
+    </style>
 </head>
 <body class="flex flex-col min-h-screen font-sans selection:bg-brand-gold selection:text-white">
 
@@ -157,7 +226,7 @@
         <div id="view-guide" class="view-section fade-enter-active">
             <header class="mb-8 text-center">
                 <h2 class="text-3xl font-serif text-brand-dark font-bold mb-2">遺產繼承案件標準作業流程</h2>
-                <p class="text-gray-500">依據最新法規彙編，為您解析從除戶到產權移轉的完整步驟</p>
+                <p class="text-gray-500">先核對死亡日，分別追蹤報稅與不動產登記期限。</p>
             </header>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -350,72 +419,65 @@
         <div id="view-analysis" class="view-section hidden">
             <header class="mb-8 text-center">
                 <h2 class="text-3xl font-serif text-brand-dark font-bold mb-2">遺產稅試算與實務分析</h2>
-                <p class="text-gray-500">2026年最新稅率級距與特殊資產評估工具</p>
+                <p class="text-gray-500">請依被繼承人死亡年度選用稅率，跨年申報仍按死亡日判斷。</p>
             </header>
 
-            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                <div class="xl:col-span-1">
-                    <div class="bg-brand-dark text-white rounded-2xl shadow-xl overflow-hidden relative">
-                        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
-                        
-                        <div class="p-8">
-                            <h3 class="text-xl font-serif font-bold mb-6 flex items-center gap-2">
-                                <i class="fa-solid fa-calculator text-brand-gold"></i> 簡易稅額試算
-                            </h3>
-                            
-                            <div class="space-y-5">
-                                <div class="space-y-1">
-                                    <label class="text-xs font-bold text-gray-400 uppercase">遺產總額 (新台幣)</label>
-                                    <div class="relative">
-                                        <span class="absolute left-3 top-3 text-gray-400">$</span>
-                                        <input type="number" id="calc-estate" class="w-full bg-white/10 border border-white/20 rounded-lg p-2.5 pl-8 text-white focus:ring-2 focus:ring-brand-gold outline-none transition" placeholder="例如: 30000000">
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-2 gap-4">
-                                    <div class="space-y-1">
-                                        <label class="text-xs font-bold text-gray-400 uppercase">配偶扣除 (553萬)</label>
-                                        <select id="calc-spouse" class="w-full bg-white/10 border border-white/20 rounded-lg p-2.5 text-white outline-none">
-                                            <option value="0">無</option>
-                                            <option value="1">有</option>
-                                        </select>
-                                    </div>
-                                    <div class="space-y-1">
-                                        <label class="text-xs font-bold text-gray-400 uppercase">父母扣除 (138萬/人)</label>
-                                        <select id="calc-parents" class="w-full bg-white/10 border border-white/20 rounded-lg p-2.5 text-white outline-none">
-                                            <option value="0">0人</option>
-                                            <option value="1">1人</option>
-                                            <option value="2">2人</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="space-y-1">
-                                    <label class="text-xs font-bold text-gray-400 uppercase">子女扣除 (56萬/人)</label>
-                                    <div class="flex items-center gap-3">
-                                        <input type="range" id="calc-children-range" min="0" max="10" value="0" class="flex-grow h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-brand-gold">
-                                        <span id="calc-children-val" class="text-brand-gold font-bold w-6">0</span> 人
-                                    </div>
-                                </div>
-
-                                <button onclick="calculateTax()" class="w-full bg-brand-gold hover:bg-yellow-600 text-brand-dark font-bold py-3.5 rounded-lg shadow-lg transform active:scale-95 transition-all mt-4">
-                                    開始計算
-                                </button>
-                            </div>
-
-                            <div id="calc-result" class="mt-8 pt-6 border-t border-white/10 hidden animate-fade-in">
-                                <p class="text-center text-gray-400 text-xs mb-1">預估應納遺產稅額</p>
-                                <p class="text-center text-3xl font-serif font-bold text-white tracking-tight" id="calc-amount">$0</p>
-                                <div class="mt-4 text-xs text-gray-400 bg-black/20 p-3 rounded">
-                                    <div class="flex justify-between mb-1"><span>免稅額度</span><span>1,333 萬</span></div>
-                                    <div class="flex justify-between"><span>喪葬扣除</span><span>138 萬</span></div>
-                                </div>
-                            </div>
+            <div class="estate-layout">
+                <form id="calc-form" class="rounded-2xl shadow-lg" autocomplete="off" novalidate>
+                    <h3 class="font-serif text-xl font-bold">遺產稅簡易試算</h3>
+                    <p class="calc-help">僅供經常居住境內的中華民國國民一般案件初估。限民國 113 至 116 年。</p>
+                    <label for="calc-year">死亡年度（必選）</label>
+                    <select id="calc-year" aria-describedby="calc-year-info calc-year-error" required>
+                        <option value="">請選擇死亡年度</option>
+                        <option value="113">民國 113 年（2024）</option>
+                        <option value="114">民國 114 年（2025）</option>
+                        <option value="115">民國 115 年（2026）</option>
+                        <option value="116">民國 116 年（2027）</option>
+                    </select>
+                    <p id="calc-year-error" class="calc-error" role="alert"></p>
+                    <p id="calc-year-info" class="calc-help" aria-live="polite">請核對死亡日，勿填申報年度。</p>
+                    <label for="calc-estate">遺產總額（新臺幣元）</label>
+                    <input id="calc-estate" type="text" inputmode="numeric" placeholder="例如 30,000,000" required aria-describedby="calc-error calc-basis">
+                    <p id="calc-error" class="calc-error" role="alert"></p>
+                    <p id="calc-basis" class="calc-help">填入免稅額及扣除額減除前的總額。先核對死亡前 2 年內應併計的贈與及不計入項目。</p>
+                    <div class="calc-family">
+                        <div><label for="calc-spouse">配偶扣除</label>
+                            <select id="calc-spouse"><option value="0">無</option><option value="1">有，553 萬元</option></select>
+                        </div>
+                        <div><label for="calc-parents">父母每人 138 萬元</label>
+                            <select id="calc-parents"><option value="0">0 人</option><option value="1">1 人</option><option value="2">2 人</option></select>
                         </div>
                     </div>
-                </div>
-
-                <div class="xl:col-span-2 space-y-6">
+                    <label for="calc-children-range">直系血親卑親屬每人 56 萬元</label>
+                    <div class="calc-row">
+                        <input type="range" id="calc-children-range" min="0" max="10" step="1" value="0">
+                        <strong><span id="calc-children-val">0</span> 人</strong>
+                    </div>
+                    <p class="calc-help">僅填符合扣除資格者。子女等須為繼承人，拋棄繼承者不列入。超過 10 人請另行核算。</p>
+                    <p id="calc-family-error" class="calc-error" role="alert"></p>
+                    <div class="calc-actions"><button type="submit" id="calc-submit">開始計算</button><button type="reset" id="calc-reset">清除</button></div>
+                    <section id="calc-result" hidden class="hidden" tabindex="-1" aria-live="polite" aria-label="遺產稅試算結果">
+                        <h4 id="calc-result-title"></h4>
+                        <div id="calc-amount"></div>
+                        <dl id="calc-detail"></dl>
+                        <p class="calc-help">僅估已列項目，尚未扣抵。即使估算為 0 元，仍須確認申報義務及相關證明。以國稅局核定為準。</p>
+                    </section>
+                </form>
+                <div class="space-y-6 min-w-0">
+                    <section class="glass-card estate-info">
+                        <h3 class="text-lg font-bold text-brand-dark">試算範圍與依據</h3>
+                        <p>本頁扣除免稅額、喪葬費 138 萬元及選定的親屬扣除額，再按課稅遺產淨額套用級距。</p>
+                        <p><strong>尚未計入</strong>　未成年加扣、身心障礙、其他受扶養親屬、農地、債務、配偶剩餘財產差額及可扣抵稅額等。</p>
+                        <p>境外、外籍、軍警公教因公死亡、拋棄或代位繼承等特殊情形，請先由承辦人另行複核。</p>
+                        <div id="calc-bands" hidden><h4 id="calc-bands-title"></h4><ul></ul></div>
+                        <div class="estate-links" aria-label="財政部查核連結">
+                            <a href="https://www.etax.nat.gov.tw/etwmain/etw158w/83" target="_blank" rel="noopener noreferrer">財政部遺產稅試算</a>
+                            <a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/estate-tax/payable/aYEGrlw" target="_blank" rel="noopener noreferrer">稅率及累進差額</a>
+                            <a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/estate-and-gift-tax/QbA7Lqp" target="_blank" rel="noopener noreferrer">免稅額及扣除額</a>
+                            <a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1ecba4d5f4a84ea3a8f4ab49b0898247" target="_blank" rel="noopener noreferrer">116 年公告</a>
+                        </div>
+                        <p class="text-sm text-gray-600">使用官方試算前，請先確認該頁適用年度。116 年死亡案件依 115 年 12 月 1 日公告核對。</p>
+                    </section>
                     <div class="flex space-x-1 border-b border-gray-200">
                         <button onclick="switchAnalysis('crypto')" class="analysis-tab active px-6 py-3 text-sm font-bold text-brand-main border-b-2 border-brand-main bg-white rounded-t-lg">
                             <i class="fa-brands fa-bitcoin mr-2"></i>虛擬資產
@@ -882,6 +944,7 @@
         // --- 1. UI 介面切換與頁籤管理 (UI & Tabs) ---
         // ==========================================
         function switchView(viewId) {
+            window.scrollTo(0,0);
             document.querySelectorAll('.view-section').forEach(el => {
                 el.classList.add('hidden');
                 el.classList.remove('fade-enter-active');
@@ -920,11 +983,11 @@
         // --- 2. 辦理流程導覽列 (Timeline) --------
         // ==========================================
         const processData = [
-            { step: "01", title: "除戶與啟動", icon: "fa-user-xmark", desc: "繼承開始，首要辦理死亡登記與除戶。", details: "繼承人需於死亡後30日內，攜帶死亡證明書至戶政事務所辦理除戶。此時建議同時申請全體繼承人戶籍謄本及印鑑證明。" },
+            { step: "01", title: "除戶與啟動", icon: "fa-user-xmark", desc: "死亡登記原則上應在 30 日內申請。", details: "死亡事件發生或死亡事實確定後 30 日內，由配偶、親屬、戶長等適格申請人備妥死亡證明等文件辦理死亡登記。若考慮拋棄繼承，應自知悉得繼承時起 3 個月內，以書面向法院提出。" },
             { step: "02", title: "財產清查", icon: "fa-magnifying-glass-dollar", desc: "利用金融單一窗口與自行盤點，確認遺產範圍。", details: "向國稅局申請金融遺產查詢（含保險、存款、股票、貸款）。特別注意：虛擬貨幣需自行截圖佐證，未上市股票需找實體股票或股務代理。" },
-            { step: "03", title: "稅務申報", icon: "fa-file-invoice", desc: "死亡日起 6 個月內向國稅局申報。", details: "填寫遺產稅申報書，計算扣除額（配偶553萬、子女56萬等）。若來不及可申請延期3個月。漏報將處2倍以下罰鍰。" },
-            { step: "04", title: "完稅查欠", icon: "fa-stamp", desc: "取得完稅證明，並查核無欠繳地方稅。", details: "繳納遺產稅（或實物抵繳）後取得繳清證明書。接著需至稅捐處查核不動產是否有欠繳地價稅、房屋稅。" },
-            { step: "05", title: "產權移轉", icon: "fa-house-circle-check", desc: "至地政事務所與銀行辦理過戶。", details: "持相關證明文件至地政事務所辦理繼承登記（不動產），及至銀行、證券商辦理存款與股票繼承。" }
+            { step: "03", title: "稅務申報", icon: "fa-file-invoice", desc: "原則上自死亡次日起算 6 個月內申報。", details: "被繼承人遺有財產時，原則上自死亡次日起算 6 個月內向國稅局申報遺產稅。依死亡年度核對免稅額、扣除額及級距。有正當理由須在期限內書面申請延期，通常最長 3 個月，特殊情形另核。" },
+            { step: "04", title: "完稅查欠", icon: "fa-stamp", desc: "核對繳清或免稅等證明及地方稅查欠。", details: "按案件取得遺產稅繳清、免稅或同意移轉等證明，並向地方稅稽徵機關查欠地價稅、房屋稅。" },
+            { step: "05", title: "產權移轉", icon: "fa-house-circle-check", desc: "不動產繼承登記原則上限 6 個月。", details: "已登記的不動產原則上應自繼承開始起 6 個月內申辦繼承登記。請與報稅同步準備，勿從完稅日重算。未能共同申請時，先向地政事務所確認公同共有登記方式。存款、股票另洽銀行或證券商。" }
         ];
 
         function initTimeline() {
@@ -932,7 +995,14 @@
             processData.forEach((item, index) => {
                 const div = document.createElement('div');
                 div.className = `relative pl-8 cursor-pointer group transition-all duration-300`;
-                div.onclick = () => showProcessDetail(index);
+                div.setAttribute('role','button');
+                div.tabIndex = 0;
+                div.setAttribute('aria-controls','process-content');
+                div.onclick = () => {
+                    showProcessDetail(index);
+                    if (matchMedia('(max-width:1023px)').matches) document.getElementById('process-content').scrollIntoView({block:'nearest'});
+                };
+                div.onkeydown = e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); div.click(); } };
                 div.innerHTML = `
                     <div class="absolute left-0 top-1 w-9 h-9 bg-white border-2 border-brand-main rounded-full flex items-center justify-center z-10 group-hover:bg-brand-gold group-hover:border-brand-gold transition-colors ${index===0?'bg-brand-gold border-brand-gold text-brand-dark':''}" id="dot-${index}">
                         <span class="text-xs font-bold">${item.step}</span>
@@ -971,8 +1041,9 @@
                     <h3 class="text-2xl font-serif font-bold text-brand-dark mb-4">${item.step} - ${item.title}</h3>
                     <p class="text-lg text-gray-600 leading-relaxed max-w-2xl">${item.details}</p>
                     <div class="mt-8 p-4 bg-yellow-50 text-yellow-800 text-sm rounded border border-yellow-200">
-                        <i class="fa-solid fa-lightbulb mr-2"></i> 宏國/易丞 專業提醒：每個案件狀況不同，建議儘早準備文件以免延誤時效。
+                        <i class="fa-solid fa-lightbulb mr-2"></i> 宏國/易丞 專業提醒：報稅與登記請分別確認期限，特殊情形請洽主管機關。
                     </div>
+                    <div class="estate-links mt-4"><a href="https://www.ris.gov.tw/documents/html/2/3/1/386.html" target="_blank" rel="noopener noreferrer">死亡登記</a><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/estate-tax/filing/N3rNv73" target="_blank" rel="noopener noreferrer">申報期限</a><a href="https://land.tainan.gov.tw/cp.aspx?n=31884" target="_blank" rel="noopener noreferrer">臺南市繼承登記</a></div>
                 </div>
             `;
         }
@@ -981,36 +1052,100 @@
         // ==========================================
         // --- 3. 稅務計算引擎 (Tax Calculator) ----
         // ==========================================
-        function calculateTax() {
-            const estate = parseFloat(document.getElementById('calc-estate').value) || 0;
-            const spouse = parseInt(document.getElementById('calc-spouse').value);
-            const parents = parseInt(document.getElementById('calc-parents').value);
-            const children = parseInt(document.getElementById('calc-children-range').value);
-            
-            // 免稅額與扣除額常數 (若法規變動，可於此處直接修改數值)
-            let deduction = 13330000 + 1380000; // 基本免稅額 + 喪葬扣除額
-            if(spouse) deduction += 5530000;
-            deduction += (parents * 1380000);
-            deduction += (children * 560000);
-            
-            let net = Math.max(0, estate - deduction);
-            let tax = 0;
-            
-            // 稅率級距判斷 (若級距變動，可於此處修改)
-            if(net <= 50000000) tax = net * 0.1;
-            else if(net <= 100000000) tax = (net * 0.15) - 2500000;
-            else tax = (net * 0.2) - 7500000;
-            
-            const resDiv = document.getElementById('calc-result');
-            resDiv.classList.remove('hidden');
-            document.getElementById('calc-amount').innerText = new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', maximumFractionDigits: 0 }).format(tax);
+        // Year-specific parameters from MOF 3601 and the estate tax manual, in NT$.
+        const estateRules = new Map([
+            ['113',[13330000n,50000000n,100000000n,2500000n,7500000n]],
+            ['114',[13330000n,56210000n,112420000n,2810500n,8431500n]],
+            ['115',[13330000n,56210000n,112420000n,2810500n,8431500n]],
+            ['116',[14920000n,56210000n,112420000n,2810500n,8431500n]]
+        ]);
+        const calcNode = id => document.getElementById('calc-'+id);
+        const calcValue = id => calcNode(id).value;
+        const calcText = (id,value) => { calcNode(id).textContent=value; };
+        const calcMoney = n => n.toLocaleString('zh-TW')+' 元';
+        function resetEstimate(){
+            calcNode('result').hidden=true;
+            calcNode('result').classList.add('hidden');
+            for (const id of ['result-title','amount','detail','year-error','error','family-error']) calcText(id,'');
+            calcNode('form').querySelectorAll('[aria-invalid]').forEach(n=>n.removeAttribute('aria-invalid'));
+            calcText('children-val',calcValue('children-range'));
+            const year=calcValue('year'), rule=estateRules.get(year);
+            const ul=calcNode('bands').querySelector('ul');
+            ul.replaceChildren();
+            calcNode('bands').hidden=!rule;
+            calcText('bands-title','');
+            if(!rule) return calcText('year-info','請核對死亡日，勿填申報年度。');
+            const [exempt,low,high,diff1,diff2]=rule;
+            calcText('year-info','免稅額 '+calcMoney(exempt)+'，喪葬費扣除 138 萬元。');
+            calcText('bands-title','民國 '+year+' 年死亡｜課稅遺產淨額');
+            for(const row of [
+                '10%　'+calcMoney(low)+'以下，累進差額 0 元',
+                '15%　逾 '+calcMoney(low)+' 至 '+calcMoney(high)+'，累進差額 '+calcMoney(diff1),
+                '20%　逾 '+calcMoney(high)+'，累進差額 '+calcMoney(diff2)
+            ]) {
+                const li=document.createElement('li'); li.textContent=row; ul.append(li);
+            }
         }
-
-        // 綁定子女數量拖曳條顯示
-        document.getElementById('calc-children-range').addEventListener('input', (e) => {
-            document.getElementById('calc-children-val').innerText = e.target.value;
+        function calcProblem(field,error,msg){
+            const el=calcNode(field);
+            calcText(error,msg);
+            el.setAttribute('aria-invalid','true');
+            el.focus();
+            el.scrollIntoView({block:'center'});
+        }
+        function calculateTax(){
+            // Flush a pending change before painting a result when submitting with Enter.
+            if (document.activeElement===calcNode('estate')) document.activeElement.blur();
+            resetEstimate();
+            const year=calcValue('year'), rule=estateRules.get(year);
+            if(!rule) return calcProblem('year','year-error','請先選擇死亡年度，其他年度請另行核對。');
+            const raw=calcValue('estate').trim().replace(/[０-９，]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-65248));
+            if(!raw) return calcProblem('estate','error','請輸入遺產總額，單位為元。');
+            if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(raw))
+                return calcProblem('estate','error','請填非負整數，例如 30,000,000。請勿輸入小數、符號或單位。');
+            const digits=raw.replace(/,/g,'');
+            if(digits.length>16 || BigInt(digits)>9007199254740991n)
+                return calcProblem('estate','error','本工具上限為 9,007,199,254,740,991 元，請核對位數。');
+            for(const [field,pattern] of [['spouse',/^[01]$/],['parents',/^[012]$/],['children-range',/^(?:[0-9]|10)$/]])
+                if(!pattern.test(calcValue(field))) return calcProblem(field,'family-error','請確認各項親屬扣除人數。');
+            const [exempt,low,high,diff1,diff2]=rule;
+            const estate=BigInt(digits), funeral=1380000n;
+            const spouse=BigInt(calcValue('spouse'))*5530000n, parents=BigInt(calcValue('parents'))*1380000n;
+            const children=BigInt(calcValue('children-range'))*560000n;
+            const deductions=funeral+spouse+parents+children;
+            const net=estate>exempt+deductions ? estate-exempt-deductions : 0n;
+            const [rate,diff]=net<=low?[10n,0n]:net<=high?[15n,diff1]:[20n,diff2];
+            // Keep the exact formula value, without inferring the authority's rounding rule.
+            const cents=net*rate-diff*100n;
+            const decimal=cents%100n ? '.'+String(cents%100n).padStart(2,'0') : '';
+            calcText('result-title','民國 '+year+' 年死亡｜預估遺產稅（扣抵前）');
+            calcText('amount',(cents/100n).toLocaleString('zh-TW')+decimal+' 元');
+            for(const [label,value] of [
+                ['遺產總額',calcMoney(estate)],['免稅額',calcMoney(exempt)],['喪葬費',calcMoney(funeral)],
+                ['配偶扣除',calcMoney(spouse)],['父母扣除',calcMoney(parents)],['卑親屬扣除',calcMoney(children)],
+                ['扣除額合計',calcMoney(deductions)],['課稅遺產淨額',calcMoney(net)],
+                ['適用稅率',net===0n?'淨額為零':rate+'%'],['累進差額',calcMoney(diff)]
+            ]){
+                const dt=document.createElement('dt'),dd=document.createElement('dd');
+                dt.textContent=label; dd.textContent=value; calcNode('detail').append(dt,dd);
+            }
+            const result=calcNode('result');
+            result.hidden=false;
+            result.classList.remove('hidden');
+            result.focus({preventScroll:true});
+            result.scrollIntoView({block:'nearest'});
+        }
+        const estateForm=calcNode('form');
+        estateForm.addEventListener('submit',event=>{event.preventDefault();calculateTax();});
+        for(const ev of ['input','change']) estateForm.addEventListener(ev,resetEstimate);
+        estateForm.addEventListener('reset',event=>{
+            event.preventDefault();
+            for(const field of ['year','estate']) calcNode(field).value='';
+            for(const field of ['spouse','parents','children-range']) calcNode(field).value='0';
+            resetEstimate();
+            calcNode('year').focus();
         });
-
+        window.addEventListener('pageshow',resetEstimate);
 
         // ==========================================
         // --- 4. 檢核表動態防呆與進度 (Checklist) -
